@@ -6,6 +6,10 @@ from typing import Iterable, Literal, Optional
 
 AgeSource = Literal["mtime", "atime", "ctime", "git"]
 
+SEMESTER_PERSISTENT_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "teaching", "semester-persistent"
+)
+
 
 def git_last_commit_timestamp(path: str) -> Optional[int]:
     """Return last commit UNIX timestamp for a tracked file using git; None if unavailable."""
@@ -80,6 +84,7 @@ def remove_old_files(
 ):
     now = time.time()
     cutoff = now - days * 86400
+    semester_cutoff = now - 180 * 86400
 
     excluded = set(os.path.normpath(os.path.join(directory, f)) for f in exclude_filenames)
 
@@ -103,13 +108,17 @@ def remove_old_files(
                 print(f"Missing (skipped): {file_path}")
             continue
 
+        file_cutoff = cutoff
+        if os.path.commonpath((os.path.abspath(file_path), SEMESTER_PERSISTENT_DIR)) == SEMESTER_PERSISTENT_DIR:
+            file_cutoff = semester_cutoff
+
         if verbose:
             print(
                 f"Check: {file_path} | ts={time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(file_ts))} "
-                f"| cutoff={time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(cutoff))} | source={age_source}"
+                f"| cutoff={time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(file_cutoff))} | source={age_source}"
             )
 
-        if file_ts < cutoff:
+        if file_ts < file_cutoff:
             if dry_run:
                 print(f"Would remove: {file_path}")
                 removed += 1
