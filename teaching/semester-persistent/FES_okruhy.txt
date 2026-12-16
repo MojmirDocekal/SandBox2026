@@ -1,0 +1,17 @@
+1. Logika, argumenty a pravdivostní tabulky
+
+2. Pravdivostní podmínky a významové vztahy
+
+3. Kompozicionalita a logické typy
+
+4. Sémantická kompozice ve stromu (funkcionální aplikace vs. predikátová modifikace)
+
+5. Predikáty, relativní věty, události
+
+6. Modifikátory: adjektiva, adverbia
+
+7. Referující výrazy (určité a neurčité popisy)
+
+8. Počitatelnost, plurály a látková jména
+
+9. Kvantifikátory a NPI
