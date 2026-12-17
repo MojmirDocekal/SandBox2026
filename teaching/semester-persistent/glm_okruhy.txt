@@ -1,3 +1,28 @@
+Otázky:
+
+1. von Fintel: kondicionály
+
+- druhy kondicionálů: biscuit conditionals, ...
+- subjunctive a indicative conditionals
+
+  
+2. modální logika a kondicionály: proč materiální implikace nestačí
+
+3. Cohen
+
+- rozdíl mezi čistou genericitou a frekvenčními adverbii (generickými)
+- základ pravděpodobnostní teorie genericity
+
+4. Krifka a Filipová
+
+- genericita: morfosyntaktické markování (většinou není), genericita vs. epizodicita
+
+
+5. druhy generické kvantifikace
+
+---
+
+
 1. von Fintel: kondicionály
 
 - druhy kondicionálů: biscuit conditionals, ...
